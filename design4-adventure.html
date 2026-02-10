@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Design 4: Adventure/Outdoor - Perfect US Land</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial Black', 'Arial Bold', sans-serif;
+            color: #1a1a1a;
+            line-height: 1.6;
+            background: #f0f0f0;
+        }
+
+        /* Navigation */
+        nav {
+            background: linear-gradient(to right, #d94f30 0%, #f27a1a 100%);
+            padding: 1rem 5%;
+            box-shadow: 0 3px 10px rgba(217, 79, 48, 0.3);
+        }
+
+        nav .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav .logo {
+            color: white;
+            font-size: 1.8rem;
+            font-weight: 900;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+        }
+
+        nav a:hover {
+            color: #1a1a1a;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(45deg, rgba(26, 26, 26, 0.8) 0%, rgba(217, 79, 48, 0.7) 100%),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%234a4a4a" width="1200" height="600"/><polygon fill="%23d94f30" points="0,600 300,450 600,500 900,400 1200,500 1200,600" opacity="0.5"/><polygon fill="%23f27a1a" points="0,600 250,500 550,550 850,480 1200,550 1200,600" opacity="0.3"/></svg>');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 10rem 5% 8rem;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '▲';
+            position: absolute;
+            font-size: 8rem;
+            color: rgba(255, 255, 255, 0.1);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .hero h1 {
+            font-size: 5rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 3px 3px 10px rgba(0,0,0,0.5);
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 3rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            text-shadow: 2px 2px 6px rgba(0,0,0,0.5);
+            font-weight: normal;
+            font-family: Arial, sans-serif;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #d94f30;
+            color: white;
+            padding: 1.3rem 3.5rem;
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            border: 3px solid #d94f30;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: 0 5px 20px rgba(217, 79, 48, 0.4);
+        }
+
+        .btn:hover {
+            background: transparent;
+            border-color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(217, 79, 48, 0.5);
+        }
+
+        /* Section Styles */
+        section {
+            padding: 5rem 5%;
+        }
+
+        section h2 {
+            text-align: center;
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            color: #1a1a1a;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        section .subtitle {
+            text-align: center;
+            color: #d94f30;
+            margin-bottom: 4rem;
+            font-size: 1.3rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Property Grid */
+        .property-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+            max-width: 1400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .property-card {
+            background: white;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: all 0.3s;
+            border: 4px solid #1a1a1a;
+            position: relative;
+        }
+
+        .property-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, #d94f30 0%, #f27a1a 100%);
+        }
+
+        .property-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(217, 79, 48, 0.3);
+        }
+
+        .property-image {
+            width: 100%;
+            height: 280px;
+            background: linear-gradient(135deg, #4a4a4a 0%, #6a6a6a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4rem;
+        }
+
+        .property-details {
+            padding: 2rem;
+        }
+
+        .property-details h3 {
+            color: #1a1a1a;
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        .property-price {
+            color: #d94f30;
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+        }
+
+        .property-info {
+            color: #555;
+            margin-bottom: 1.5rem;
+            line-height: 2;
+            font-family: Arial, sans-serif;
+            font-weight: normal;
+            background: #f9f9f9;
+            padding: 1rem;
+            border-left: 5px solid #f27a1a;
+        }
+
+        .property-info strong {
+            color: #1a1a1a;
+            font-weight: bold;
+        }
+
+        .property-description {
+            color: #666;
+            margin-bottom: 2rem;
+            font-family: Arial, sans-serif;
+            font-weight: normal;
+        }
+
+        /* How It Works */
+        .how-it-works {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2a2a2a 100%);
+            color: white;
+        }
+
+        .how-it-works h2 {
+            color: white;
+        }
+
+        .how-it-works .subtitle {
+            color: #f27a1a;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+            max-width: 1400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .step {
+            text-align: center;
+            padding: 2.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 3px solid #d94f30;
+            transition: all 0.3s;
+        }
+
+        .step:hover {
+            background: rgba(217, 79, 48, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .step-number {
+            width: 90px;
+            height: 90px;
+            background: linear-gradient(135deg, #d94f30 0%, #f27a1a 100%);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin: 0 auto 1.5rem;
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+        }
+
+        .step h3 {
+            color: white;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        .step p {
+            color: #ccc;
+            font-family: Arial, sans-serif;
+            font-weight: normal;
+        }
+
+        /* About Section */
+        .about {
+            background: white;
+        }
+
+        .about-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 1.2rem;
+            color: #555;
+            font-family: Arial, sans-serif;
+            font-weight: normal;
+            padding: 2.5rem;
+            background: #f9f9f9;
+            border: 4px solid #1a1a1a;
+            border-left: 10px solid #d94f30;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: linear-gradient(to right, #d94f30 0%, #f27a1a 100%);
+            color: white;
+        }
+
+        .contact h2 {
+            color: white;
+        }
+
+        .contact .subtitle {
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .contact-info h3 {
+            margin-bottom: 2rem;
+            font-size: 2.5rem;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        .contact-info p {
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+            font-family: Arial, sans-serif;
+            font-weight: normal;
+        }
+
+        .contact-info a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        input, textarea, select {
+            padding: 1.3rem;
+            border: 3px solid #1a1a1a;
+            background: white;
+            font-family: Arial, sans-serif;
+            font-size: 1rem;
+        }
+
+        textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a1a;
+            color: #f27a1a;
+            text-align: center;
+            padding: 2.5rem 5%;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+            nav ul {
+                gap: 1rem;
+                font-size: 0.8rem;
+            }
+        }
+
+        .design-label {
+            background: linear-gradient(to right, #d94f30 0%, #f27a1a 100%);
+            color: white;
+            padding: 1rem 2rem;
+            text-align: center;
+            font-size: 1.3rem;
+            font-weight: 900;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+    <div class="design-label">DESIGN 4: ADVENTURE/OUTDOOR - Bold, Energetic, Active</div>
+
+    <nav>
+        <div class="container">
+            <a href="#" class="logo">⛰️ PERFECT US LAND</a>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#properties">Properties</a></li>
+                <li><a href="#how-it-works">Process</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <h1>Find Your Adventure</h1>
+        <p>Minnesota land for those who live for the outdoors. Lakes. Trails. Freedom. Make it yours with flexible financing.</p>
+        <a href="#properties" class="btn">Explore Land</a>
+    </section>
+
+    <section id="properties">
+        <h2>Available Land</h2>
+        <p class="subtitle">Your next adventure starts here</p>
+
+        <div class="property-grid">
+            <div class="property-card">
+                <div class="property-image">🏕️</div>
+                <div class="property-details">
+                    <h3>Lakeside Retreat</h3>
+                    <div class="property-price">$45,000</div>
+                    <div class="property-info">
+                        <strong>Acreage:</strong> 5.2 acres<br>
+                        <strong>Location:</strong> Near Brainerd, MN<br>
+                        <strong>Parcel ID:</strong> 123-456-789
+                    </div>
+                    <p class="property-description">
+                        Wooded lot minutes from the lake. Build your basecamp for fishing, kayaking, and weekend escapes.
+                    </p>
+                    <a href="#contact" class="btn">Get It Now</a>
+                </div>
+            </div>
+
+            <div class="property-card">
+                <div class="property-image">🚵</div>
+                <div class="property-details">
+                    <h3>Trail's End Paradise</h3>
+                    <div class="property-price">$38,500</div>
+                    <div class="property-info">
+                        <strong>Acreage:</strong> 3.8 acres<br>
+                        <strong>Location:</strong> Near Park Rapids, MN<br>
+                        <strong>Parcel ID:</strong> 987-654-321
+                    </div>
+                    <p class="property-description">
+                        Direct access to state forest trails. Perfect for ATV, snowmobile, and mountain biking enthusiasts.
+                    </p>
+                    <a href="#contact" class="btn">Get It Now</a>
+                </div>
+            </div>
+
+            <div class="property-card">
+                <div class="property-image">🎣</div>
+                <div class="property-details">
+                    <h3>Pine Valley Escape</h3>
+                    <div class="property-price">$52,000</div>
+                    <div class="property-info">
+                        <strong>Acreage:</strong> 7.5 acres<br>
+                        <strong>Location:</strong> Near Bemidji, MN<br>
+                        <strong>Parcel ID:</strong> 555-777-999
+                    </div>
+                    <p class="property-description">
+                        Rolling terrain with lake views. Your personal hunting and fishing paradise awaits.
+                    </p>
+                    <a href="#contact" class="btn">Get It Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="how-it-works" class="how-it-works">
+        <h2>How It Works</h2>
+        <p class="subtitle">4 Steps to Your Land</p>
+
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Explore</h3>
+                <p>Check out our Minnesota properties near your favorite outdoor activities.</p>
+            </div>
+
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>Reach Out</h3>
+                <p>Contact us to discuss details and ask questions.</p>
+            </div>
+
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>Finance</h3>
+                <p>Flexible payment plans that work for you.</p>
+            </div>
+
+            <div class="step">
+                <div class="step-number">4</div>
+                <h3>Adventure</h3>
+                <p>Close the deal and start living your outdoor dream!</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <h2>About Us</h2>
+        <p class="subtitle">Land for outdoor enthusiasts</p>
+
+        <div class="about-content">
+            <p>
+                We find Minnesota land for people who live for the outdoors. Whether you fish, hunt, hike, bike, 
+                or just want to escape the city - we help you own the land where adventure happens. 
+                Flexible financing makes it possible.
+            </p>
+        </div>
+    </section>
+
+    <section id="contact" class="contact">
+        <h2>Let's Talk</h2>
+        <p class="subtitle">Ready to claim your land?</p>
+
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Cole</h3>
+                <p><strong>Phone:</strong> <a href="tel:555-123-4567">(555) 123-4567</a></p>
+                <p><strong>Email:</strong> <a href="mailto:cole@perfectusland.com">cole@perfectusland.com</a></p>
+                <p>Reach out today. We respond fast!</p>
+            </div>
+
+            <form>
+                <input type="text" placeholder="Your Name *" required>
+                <input type="email" placeholder="Your Email *" required>
+                <input type="tel" placeholder="Your Phone *" required>
+                <select required>
+                    <option value="">Select Property</option>
+                    <option>Lakeside Retreat - $45,000</option>
+                    <option>Trail's End Paradise - $38,500</option>
+                    <option>Pine Valley Escape - $52,000</option>
+                    <option>General Inquiry</option>
+                </select>
+                <textarea placeholder="Tell us what you're looking for..."></textarea>
+                <button type="submit" class="btn">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Perfect US Land - Adventure Awaits</p>
+    </footer>
+</body>
+</html>
